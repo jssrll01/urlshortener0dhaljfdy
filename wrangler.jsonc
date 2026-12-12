@@ -2,11 +2,14 @@
   "name": "urlinkxcl",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
-  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": true
+  },
+  "vars": {
+    "APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbwp1Ow0ymK9agD2keagaEV0XQ6zmU59fAAjGyT8XBpaStNti91HJz1dXKgo3SlJkoA/exec",
+    "SHEET_SECRET": "k9Tq2vXw8mZp4LrN7bYd1cHs5eGj3aUf"
   }
 }
