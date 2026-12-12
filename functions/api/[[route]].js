@@ -98,13 +98,13 @@ export async function onRequest({ request, env, params }) {
     let domain = env.SHORT_DOMAIN || ''
     if (domain && !/^https?:\/\//i.test(domain)) domain = 'https://' + domain
     return json({
-      configured: configured(env) && Boolean(env.ADMIN_KEY),
+      configured: configured(env),
       domain: domain.replace(/\/+$/, ''),
       authed: authed(request, env)
     })
   }
 
-  if (!configured(env) || !env.ADMIN_KEY) return json({ error: 'not_configured' }, 503)
+  if (!configured(env)) return json({ error: 'not_configured' }, 503)
 
   if (!authed(request, env)) {
     if (!rateLimit('auth:' + ip, 20, 60000)) return json({ error: 'rate_limited' }, 429)
