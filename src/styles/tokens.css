@@ -1,0 +1,69 @@
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 26px; --r-pill: 999px;
+
+  --ctl-h: 48px;
+  --nav-h: 64px;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --dur-1: 140ms; --dur-2: 240ms; --dur-3: 420ms;
+
+  --bg: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #EEF0ED;
+  --border: #E2E5E0;
+  --border-strong: #C9CEC8;
+  --text: #14181A;
+  --text-2: #566066;
+  --text-3: #8A939A;
+
+  --accent: #0F8F84;
+  --on-accent: #FFFFFF;
+  --accent-strong: color-mix(in srgb, var(--accent) 80%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+
+  --success: #1F9D55; --warning: #C98A0B; --error: #D64545; --info: #2F7FC1;
+  --success-soft: color-mix(in srgb, var(--success) 13%, var(--surface));
+  --warning-soft: color-mix(in srgb, var(--warning) 14%, var(--surface));
+  --error-soft: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --info-soft: color-mix(in srgb, var(--info) 12%, var(--surface));
+
+  --sh-1: 0 1px 2px rgba(20, 24, 26, 0.06);
+  --sh-2: 0 6px 18px rgba(20, 24, 26, 0.08);
+  --sh-3: 0 18px 44px rgba(20, 24, 26, 0.16);
+  --overlay: rgba(14, 17, 18, 0.45);
+}
+
+[data-theme="dark"] {
+  --bg: #0E1112;
+  --surface: #161A1C;
+  --surface-2: #1F2427;
+  --border: #272D30;
+  --border-strong: #3A4246;
+  --text: #ECEFEE;
+  --text-2: #A3ACB0;
+  --text-3: #70797E;
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --sh-3: 0 18px 44px rgba(0, 0, 0, 0.6);
+  --overlay: rgba(0, 0, 0, 0.6);
+}
+
+[data-accent="teal"] { --accent: #0F8F84; --on-accent: #FFFFFF; }
+[data-accent="emerald"] { --accent: #2E9E5B; --on-accent: #FFFFFF; }
+[data-accent="sky"] { --accent: #2B7FBF; --on-accent: #FFFFFF; }
+[data-accent="amber"] { --accent: #D99A0B; --on-accent: #1B1300; }
+[data-accent="orange"] { --accent: #E0702B; --on-accent: #FFFFFF; }
+[data-accent="rose"] { --accent: #D6455D; --on-accent: #FFFFFF; }
+
+[data-radius="sharp"] { --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 14px; }
+[data-radius="round"] { --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-xl: 30px; }
+
+[data-density="compact"] { --ctl-h: 40px; --nav-h: 58px; }
+
+[data-anim="light"] { --dur-1: 90ms; --dur-2: 150ms; --dur-3: 240ms; }
+[data-anim="off"] { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }

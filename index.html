@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>URLink</title>
+    <meta name="description" content="URLink - a private URL shortener." />
+    <meta name="theme-color" content="#F6F7F5" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="URLink" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('urlink:settings') || '{}');
+          var t = s.theme || 'auto';
+          if (t === 'auto') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var r = document.documentElement;
+          r.setAttribute('data-theme', t);
+          if (s.accent) r.setAttribute('data-accent', s.accent);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', t === 'dark' ? '#0E1112' : '#F6F7F5');
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html,body{margin:0;height:100%}
+      body{background:#F6F7F5}
+      html[data-theme="dark"] body{background:#0E1112}
+      #boot{height:100%;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;color:#8A939A;font-size:14px;letter-spacing:.04em}
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="boot">URLink</div></div>
+    <noscript>URLink needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
